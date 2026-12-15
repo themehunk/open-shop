@@ -28,16 +28,16 @@ Open Shop Responsive Menu script
         if($(window).innerWidth()<= $resizeWidth){
         menuCollapse();
         }
-        $(window).resize(function(){
+        $(window).on('resize', function(){
         menuCollapse();
         $('body').removeClass('mobile-menu-active');
         $('body').removeClass('sticky-mobile-menu-active');
         });
              
-        $('#menu-btn,#menu-btn-abv,#menu-btn-btm,#menu-btn-stk').click(function(e){ 
+        $('#menu-btn,#menu-btn-abv,#menu-btn-btm,#menu-btn-stk').on('click', function(e){ 
             e.stopPropagation();
          });
-        $('body').click(function(evt){    
+        $('body').on('click', function(evt){    
         if(evt.target.class == ".sider")
           return;
         if($(evt.target).closest('.sider').length)

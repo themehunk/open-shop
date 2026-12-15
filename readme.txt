@@ -3,7 +3,7 @@ Contributors: ThemeHunk
 Tags: wide-blocks, block-patterns, block-styles, editor-style, e-commerce, blog, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, custom-background, custom-colors, custom-header, custom-logo, custom-menu, add_editor_style, featured-image-header, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready
 Requires at least: WordPress 5.0
 Requires PHP: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.7.6
 License: GPLv3 or later
 License URL: https://www.gnu.org/licenses/gpl-3.0.en.html
@@ -24,9 +24,8 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 == Changelog ==
 
 = Version 1.7.6 =
+* Update: deprecated jQuery methods replaced.
 * Update: * Update: Sub Category hover and scroll issue resolved.
-
-= Version 1.7.5 =
 * Update: Wishlist Text made to be update by plugins settings.
 
 = Version 1.7.4 =
@@ -70,8 +69,6 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 = Version: 1.6.4 =
 1. TH COMPARE INETEGRATED.
 2. Style Improved
-3. Tested with latest PHP 8.3 / 8.4.
-4. Tested with wordpress 6.8.
 5. No open code present (__load_text_domain error)
 6. TH Wishlist added in Option Panel.
 7. Hooks added at after & before of haeder and footer also class added in these tags.
@@ -90,12 +87,8 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 = 1.6.2 =
 * Update: * Update: Customizer widget redirect issue resolved.
 
-= 1.6.1 =
-* Update: Tested with WordPress 6.8.1 & style updated.
-
 = 1.6.0 =
 * Update: _load_textdomain_just_in_time was called incorrectly issue resolved.
-* Update: Tested with WordPress 6.8.
 
 = 1.5.9 =
 * Update: Recommended plugins updated.
@@ -121,18 +114,12 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 * Update: New Theme.json version 3 added.
 * Update: Elementor full width category and page layout issue resolved.
 
-= 1.5.2 =
-* Update: compatible with wordpress 6.6 .
-
 = 1.5.1 =
 * Update: New import feature added.
 * Update : New Demo added.
 * Update : X share button improve.
 * Update : Dashbord button text and style change.
 * Remove : Extra plugin install removed.
-
-= 1.5.0 =
-* Theme tested with WordPress 6.3
 
 = 1.4.9 =
 * Editor.css Added.
@@ -147,7 +134,6 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 
 = 1.4.7 =
 * wp-block-latest-comments style improved.
-* Theme Checked with WordPress 6.1.
 
 = 1.4.6 =
 * TH Compare Pro Integrated.

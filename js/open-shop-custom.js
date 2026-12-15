@@ -33,7 +33,7 @@
                     var position = jQuery(window).scrollTop(); 
                     var $headerBar = jQuery('header').height();
                     // should start at 0
-                    jQuery(window).scroll(function() {
+                    jQuery(window).on('scroll', function() {
                         var scroll = jQuery(window).scrollTop();
                         if(scroll > position || scroll < $headerBar) {
                         jQuery(".sticky-header").removeClass("stick");
@@ -84,7 +84,7 @@
         
         CatMenu : function () {
                  // category toggle
-                $(".cat-toggle").click(function(){
+                $(".cat-toggle").on('click', function(){
                               $(".product-cat-list").slideToggle();
                               $(".toggle-icon", this).toggleClass("icon-circle-arrow-down");
                              });
@@ -138,11 +138,11 @@
                         $('body').find('.sider').append('<div class="menu-close"><span tabindex="0" class="menu-close-btn"></span></div>');
                         $('.menu-close-btn').removeAttr("href");
                         //Menu close
-                        $('.menu-close-btn,.open-shop-menu li a span.open-shop-menu-link').click(function(){
+                        $('.menu-close-btn,.open-shop-menu li a span.open-shop-menu-link').on('click', function(){
                         $('body').removeClass('mobile-menu-active');
                         $('body').removeClass('sticky-mobile-menu-active');
                         });
-                        $('.menu-close-btn,.open-shop-menu li a span.open-shop-menu-link').keypress(function(){
+                        $('.menu-close-btn,.open-shop-menu li a span.open-shop-menu-link').on('keypress', function(){
                         $('body').removeClass('mobile-menu-active');
                         $('body').removeClass('sticky-mobile-menu-active');
                         });
@@ -157,14 +157,14 @@
                       }
                     }.bind( this ) );
                     //ToggleBtn above Click
-                    $('#menu-btn-abv').click(function (e){
+                    $('#menu-btn-abv').on('click', function (e){
                        e.preventDefault();
                        $('body').addClass('mobile-above-menu-active');
                        $('#open-above-menu').removeClass('hide-menu'); 
                        $('.sider.above').removeClass('open-shop-menu-hide');
                        $('.sider.main').addClass('open-shop-menu-hide');
                     });
-                    $('#menu-btn-abv').keypress(function (e){
+                    $('#menu-btn-abv').on('keypress', function (e){
                        e.preventDefault();
                        $('body').addClass('mobile-above-menu-active');
                        $('#open-above-menu').removeClass('hide-menu'); 
@@ -172,14 +172,14 @@
                        $('.sider.main').addClass('open-shop-menu-hide');
                     });
                     //ToggleBtn main menu Click
-                    $('#menu-btn').click(function (e){
+                    $('#menu-btn').on('click', function (e){
                        e.preventDefault();
                        $('body').addClass('mobile-menu-active');
                        $('#open-shop-menu').removeClass('hide-menu');
                        $('.sider.above').addClass('open-shop-menu-hide');  
                        $('.sider.main').removeClass('open-shop-menu-hide');    
                     });
-                    $('#menu-btn').keypress(function (e){
+                    $('#menu-btn').on('keypress', function (e){
                        e.preventDefault();
                        $('body').addClass('mobile-menu-active');
                        $('#open-shop-menu').removeClass('hide-menu');
@@ -187,23 +187,23 @@
                        $('.sider.main').removeClass('open-shop-menu-hide');    
                     });
                     //sticky
-                    $('#menu-btn-stk').click(function (e){
+                    $('#menu-btn-stk').on('click', function (e){
                        e.preventDefault();
                        $('body').addClass('sticky-mobile-menu-active');
                        $('.sider.main').addClass('open-shop-menu-hide');
                       });
-                    $('#menu-btn-stk').keypress(function (e){
+                    $('#menu-btn-stk').on('keypress', function (e){
                        e.preventDefault();
                        $('body').addClass('sticky-mobile-menu-active');
                        $('.sider.main').addClass('open-shop-menu-hide');
                       });
                     // default page
-                    $('#menu-btn').click(function (e){
+                    $('#menu-btn').on('click', function (e){
                        e.preventDefault();
                        $('body').addClass('mobile-menu-active');
                        $('#menu-all-pages').removeClass('hide-menu');    
                     });
-                    $('#menu-btn').keypress(function (e){
+                    $('#menu-btn').on('keypress', function (e){
                        e.preventDefault();
                        $('body').addClass('mobile-menu-active');
                        $('#menu-all-pages').removeClass('hide-menu');    
@@ -223,14 +223,14 @@
                           scrollDes = 'html';
                         }
                         //show ,hide
-                        jQuery(window).scroll(function (){
+                        jQuery(window).on('scroll', function (){
                           if(jQuery(this).scrollTop() > 160){
                             jQuery('#move-to-top').addClass('filling').removeClass('hiding');
                           }else{
                             jQuery('#move-to-top').removeClass('filling').addClass('hiding');
                           }
                         });
-                        jQuery('#move-to-top').click(function(){
+                        jQuery('#move-to-top').on('click', function(){
                             jQuery("html, body").animate({ scrollTop: 0 }, 600);
                             return false;
                         });

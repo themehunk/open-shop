@@ -127,7 +127,7 @@ wp.customize.controlConstructor['range-value'] = wp.customize.Control.extend(
 				);
 			}
 
-			theme_controls.unbind().on(
+			theme_controls.off().on(
 				'click', '.preview-desktop.active', function () {
 					jQuery( this ).parent().parent().toggleClass( 'responsive-switchers-open' );
 				}

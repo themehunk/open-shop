@@ -351,7 +351,7 @@ function open_shop_scripts(){
 	wp_add_inline_style('open-shop-style', '@font-face{font-family:"th-icon";src:url("' . esc_url(get_template_directory_uri() . '/third-party/fonts/th-icon/fonts/th-icon.ttf?k3xn19') . '") format("truetype");font-weight:normal;font-style:normal;font-display:block;}');
     //enqueue js
     //wp_enqueue_script("jquery-effects-core",array( 'jquery' ));
-    wp_enqueue_script( 'jquery-ui-autocomplete',array( 'jquery' ),'',true );
+    wp_enqueue_script( 'jquery-ui-autocomplete' );
     wp_enqueue_script('imagesloaded');
     wp_enqueue_script('open-shop-pro-menu-js', OPEN_SHOP_THEME_URI .'/js/open-shop-menu.js', array( 'jquery' ), '1.0.0', true );
     wp_enqueue_script('open-shop-accordian-menu-js', OPEN_SHOP_THEME_URI .'/js/open-shop-accordian-menu.js', array( 'jquery' ), OPEN_SHOP_THEME_VERSION , true );

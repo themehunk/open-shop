@@ -148,7 +148,7 @@ jQuery(document).ready(function($){
 
 		if ( var_form.length > 0 ) {
 			var_form.wc_variation_form();
-			var_form.find('select').change();
+			var_form.find('select').trigger('change');
 		}
 
 			var image_slider_wrap = thnk_qv_modal.find('.thnk-qv-image-slider');
@@ -177,7 +177,7 @@ jQuery(document).ready(function($){
 		});
         
 		// Close box with esc key
-		$(document).keyup(function(e){
+		$(document).on('keyup', function(e){
 			if( e.keyCode === 27 ) {
 				thnk_qv_close();
 			}
