@@ -237,63 +237,126 @@
                      
                 },
 
-                 CategoryFlyout:function(){
+                 CategoryFlyout: function () {
 
-                        function initCategoryFlyout(){
+    function initCategoryFlyout() {
+
+        const $flyout = $('#category-flyout');
+        const $menu = $('.menu-category-list');
+
+        // Purane events remove karo
+        $('.product-cat-list > li').off('.flyout');
+        $menu.off('.flyoutScroll');
+        $(window).off('.flyoutResize');
 
         // Sirf desktop
-        if($(window).width() <= 1024){
-            $('#category-flyout').hide();
-            $('.product-cat-list > li').off('.flyout');
+        if ($(window).width() <= 1024) {
+            $flyout.hide();
             return;
         }
 
-        $('.product-cat-list > li').off('.flyout');
+        let activeItem = null;
 
-        const flyout = $('#category-flyout');
+        function positionFlyout() {
 
-        $('.product-cat-list > li').on('mouseenter.flyout', function(){
-
-            const submenu = $(this).children('.children');
-
-            if(!submenu.length){
-                flyout.hide();
+            if (!activeItem) {
                 return;
             }
 
-            const rect = this.getBoundingClientRect();
+            const rect = activeItem.getBoundingClientRect();
 
-            flyout.html('');
+            // Category viewport ke bahar chali gayi ho
+            if (
+                rect.bottom <= 0 ||
+                rect.top >= window.innerHeight
+            ) {
+                $flyout.hide();
+                return;
+            }
 
-            flyout.append(
-                $('<ul>').append(
-                    submenu.children().clone(true)
-                )
-            );
-
-            flyout.css({
+            $flyout.css({
                 position: 'fixed',
                 top: rect.top,
                 left: rect.right,
                 display: 'block'
             });
+        }
+
+        $('.product-cat-list > li').on('mouseenter.flyout', function () {
+
+            const submenu = $(this).children('.children');
+
+            if (!submenu.length) {
+                activeItem = null;
+                $flyout.hide();
+                return;
+            }
+
+            activeItem = this;
+
+            $flyout.html('');
+
+            $flyout.append(
+                $('<ul>').append(
+                    submenu.children().clone(true)
+                )
+            );
+
+            // Initial position
+            positionFlyout();
+        });
+
+        /*
+         * IMPORTANT:
+         * .menu-category-list ka apna scroll hai,
+         * isliye uske scroll par flyout reposition karo.
+         */
+        $menu.on('scroll.flyoutScroll', function () {
+
+            if (!activeItem) {
+                return;
+            }
+
+            requestAnimationFrame(function () {
+                positionFlyout();
+            });
 
         });
 
-        $('.menu-category-list, #category-flyout')
+        /*
+         * Agar page/window bhi scroll hota hai
+         * to us case ko bhi handle karo.
+         */
+        $(window).on('scroll.flyoutScroll', function () {
+
+            if (!activeItem) {
+                return;
+            }
+
+            requestAnimationFrame(function () {
+                positionFlyout();
+            });
+
+        });
+
+        /*
+         * Mouse leave
+         */
+        $menu.add($flyout)
             .off('mouseleave.flyout')
-            .on('mouseleave.flyout', function(){
+            .on('mouseleave.flyout', function () {
 
-                setTimeout(function(){
+                setTimeout(function () {
 
-                    if(
-                        !$('.menu-category-list:hover').length &&
-                        !$('#category-flyout:hover').length
-                    ){
-                        flyout.hide();
+                    if (
+                        !$menu.is(':hover') &&
+                        !$flyout.is(':hover')
+                    ) {
+                        activeItem = null;
+                        $flyout.hide();
                     }
 
-                },100);
+                }, 100);
 
             });
     }
@@ -302,13 +365,13 @@
     initCategoryFlyout();
 
     // Window resize par re-check
-    $(window).on('resize', function(){
-        initCategoryFlyout();
-    });
+    $(window)
+        .off('resize.flyoutResize')
+        .on('resize.flyoutResize', function () {
+            initCategoryFlyout();
+        });
+},
 
-
-
-                 },
 
                 
 }

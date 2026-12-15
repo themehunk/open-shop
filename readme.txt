@@ -3,7 +3,7 @@ Contributors: ThemeHunk
 Tags: wide-blocks, block-patterns, block-styles, editor-style, e-commerce, blog, grid-layout, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, custom-background, custom-colors, custom-header, custom-logo, custom-menu, add_editor_style, featured-image-header, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready
 Requires at least: WordPress 5.0
 Requires PHP: 7.0
-Tested up to: 7.0
+Tested up to: 7.1
 Stable tag: 1.7.6
 License: GPLv3 or later
 License URL: https://www.gnu.org/licenses/gpl-3.0.en.html
@@ -24,7 +24,7 @@ Yes, this theme is tested with latest version of WordPress, you can use it for y
 == Changelog ==
 
 = Version 1.7.6 =
-* Update: Style Improved.
+* Update: * Update: Sub Category hover and scroll issue resolved.
 
 = Version 1.7.5 =
 * Update: Wishlist Text made to be update by plugins settings.
